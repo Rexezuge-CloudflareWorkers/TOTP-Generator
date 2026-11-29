@@ -27,10 +27,10 @@ overrides:
   zod: 4.6.5
 
 catalog:
-  '@rexezuge/contracts': 1.13.0
-  '@rexezuge/errors': 1.13.0
-  '@rexezuge/http': 1.13.0
-  '@rexezuge/runtime': 1.13.0
-  '@rexezuge/shared': 1.13.0
-  '@rexezuge/testing': 1.13.0
-  '@rexezuge/web': 1.13.0
+  '@rexezuge/contracts': 1.14.0
+  '@rexezuge/errors': 1.14.0
+  '@rexezuge/http': 1.14.0
+  '@rexezuge/runtime': 1.14.0
+  '@rexezuge/shared': 1.14.0
+  '@rexezuge/testing': 1.14.0
+  '@rexezuge/web': 1.14.0

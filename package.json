@@ -22,7 +22,7 @@
     "check:god-files": "rexezuge god-files --fail-on-hard",
     "lint": "eslint --fix --quiet .",
     "typegen": "wrangler types --config ./apps/api/wrangler.template.jsonc --env-interface CloudflareEnv",
-    "prepare-config": "tsx scripts/prepare-wrangler-config.ts",
+    "prepare-config": "rexezuge prepare-wrangler",
     "dev": "wrangler dev",
     "deploy:dry-run": "pnpm run prepare-config && wrangler deploy --dry-run",
     "deploy": "pnpm run prepare-config && wrangler deploy",

@@ -93,7 +93,7 @@ These behaviours changed with the layout refactor and the `@rexezuge/*` SDK adop
 - `apps/web/` — the SPA: Vite + React 19 + TailwindCSS v4 with `@rexezuge/web` components
 - `functions/[[path]].ts` — the Pages Function proxying `/generate-totp`, `/generate-totp-batch`, `/docs` and `/openapi.json` to the worker
 - `test/` — both suites: `test/api` and `test/web`
-- `scripts/prepare-wrangler-config.ts` — materialises `wrangler.jsonc` from its template
+- `rexezuge prepare-wrangler` (`pnpm run prepare-config`) — materialises `wrangler.jsonc` from its template
 - `scripts/verify-tailwind-kit.ts` — asserts the kit's Tailwind classes reached the built CSS
 
 ### Styling

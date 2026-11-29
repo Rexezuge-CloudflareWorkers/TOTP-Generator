@@ -42,10 +42,9 @@ export class TotpWorker extends AbstractEntrypointWorker {
     // Public API: the SPA runs from this origin on the worker deployment and
     // from a second one on Pages, so cross-origin callers keep working.
     cors: { origin: '*' },
-    // eslint-disable-next-line sonarjs/todo-tag -- the `TODO(sdk)` marker is how SDK gaps are tracked for the family migration
-    // TODO(sdk): `sensitivePaths` is prefix-only (`/generate-totp` becomes `/generate-totp/`), so these two exact
-    // routes would not get `Cache-Control: no-store`. The `beforeAuth` hook below sets it explicitly until the
-    // option accepts a predicate.
+    // TODO(sdk): the published @rexezuge/http 1.14.0 `sensitivePaths` is prefix-only (`/generate-totp` becomes
+    // `/generate-totp/`); exact matching is on fix/pilot-feedback but unreleased. Once a release carries it, replace
+    // `sensitivePaths: []` and the `beforeAuth` hook below with `sensitivePaths: [...API_PATHS]`.
     sensitivePaths: [],
     hooks: {
       beforeAuth: [

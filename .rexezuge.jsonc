@@ -5,7 +5,7 @@
   "features": {
     // The SPA ships as Worker assets and as a Pages project proxying to the worker.
     // No embedded SPA shell: the worker serves apps/web/dist through `assets`.
-    "web": { "pages": true, "spaShell": false },
+    "web": { "pages": true, "spaShell": false, "buildScript": "build", "pagesProject": "totp-generator-app" },
   },
   "layers": [
     { "name": "contracts", "dir": "packages/contracts", "mayImport": [] },

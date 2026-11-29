@@ -7,26 +7,26 @@ settings:
 catalogs:
   default:
     '@rexezuge/contracts':
-      specifier: 1.13.0
-      version: 1.13.0
+      specifier: 1.14.0
+      version: 1.14.0
     '@rexezuge/errors':
-      specifier: 1.13.0
-      version: 1.13.0
+      specifier: 1.14.0
+      version: 1.14.0
     '@rexezuge/http':
-      specifier: 1.13.0
-      version: 1.13.0
+      specifier: 1.14.0
+      version: 1.14.0
     '@rexezuge/runtime':
-      specifier: 1.13.0
-      version: 1.13.0
+      specifier: 1.14.0
+      version: 1.14.0
     '@rexezuge/shared':
-      specifier: 1.13.0
-      version: 1.13.0
+      specifier: 1.14.0
+      version: 1.14.0
     '@rexezuge/testing':
-      specifier: 1.13.0
-      version: 1.13.0
+      specifier: 1.14.0
+      version: 1.14.0
     '@rexezuge/web':
-      specifier: 1.13.0
-      version: 1.13.0
+      specifier: 1.14.0
+      version: 1.14.0
 
 overrides:
   zod: 4.6.5
@@ -40,25 +40,25 @@ importers:
         version: link:../SDK/packages/cli
       '@rexezuge/errors':
         specifier: 'catalog:'
-        version: 1.13.0
+        version: 1.14.0
       '@rexezuge/http':
         specifier: 'catalog:'
-        version: 1.13.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)
+        version: 1.14.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)
       '@rexezuge/runtime':
         specifier: 'catalog:'
-        version: 1.13.0
+        version: 1.14.0
       '@rexezuge/shared':
         specifier: 'catalog:'
-        version: 1.13.0
+        version: 1.14.0
       '@rexezuge/testing':
         specifier: 'catalog:'
-        version: 1.13.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)
+        version: 1.14.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)
       '@rexezuge/tooling':
         specifier: link:../SDK/packages/tooling
         version: link:../SDK/packages/tooling
       '@rexezuge/web':
         specifier: 'catalog:'
-        version: 1.13.0(lucide-react@1.62.0(@types/react@19.3.0)(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.5)
+        version: 1.14.0(lucide-react@1.62.0(@types/react@19.3.0)(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.5)
       '@testing-library/jest-dom':
         specifier: 7.0.1
         version: 7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.11)
@@ -145,13 +145,13 @@ importers:
     dependencies:
       '@rexezuge/errors':
         specifier: 'catalog:'
-        version: 1.13.0
+        version: 1.14.0
       '@rexezuge/http':
         specifier: 'catalog:'
-        version: 1.13.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)
+        version: 1.14.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)
       '@rexezuge/runtime':
         specifier: 'catalog:'
-        version: 1.13.0
+        version: 1.14.0
       '@totp-generator/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -179,10 +179,10 @@ importers:
     dependencies:
       '@rexezuge/errors':
         specifier: 'catalog:'
-        version: 1.13.0
+        version: 1.14.0
       '@rexezuge/web':
         specifier: 'catalog:'
-        version: 1.13.0(lucide-react@1.62.0(@types/react@19.3.0)(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.5)
+        version: 1.14.0(lucide-react@1.62.0(@types/react@19.3.0)(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.5)
       '@totp-generator/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -225,7 +225,7 @@ importers:
     dependencies:
       '@rexezuge/contracts':
         specifier: 'catalog:'
-        version: 1.13.0(zod@4.6.5)
+        version: 1.14.0(zod@4.6.5)
       zod:
         specifier: 4.6.5
         version: 4.6.5
@@ -1033,19 +1033,19 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@rexezuge/contracts@1.13.0':
-    resolution: {integrity: sha512-qA0R3ox3s/sT/9m3qs2vM/2by2UAUxxRh/R7W7S6N4SsTEnvC4g7hr5KfsdT/LK07GfleqD7osMTQpLnzNYP1g==}
+  '@rexezuge/contracts@1.14.0':
+    resolution: {integrity: sha512-2DWL1R7t+SwpqsVSbSoWeQn5mol+ExyIWvcfIsCWH6F6+JIMiXvinKp1S23/yu7ObcORQmg9SNJYe6eYjpmEmg==}
     peerDependencies:
       zod: 4.6.5
     peerDependenciesMeta:
       zod:
         optional: true
 
-  '@rexezuge/errors@1.13.0':
-    resolution: {integrity: sha512-L90OyY3G+vZ90biLOHBNJkttjtkfE/Lz+Te4tMxySDbzUv+HeGHEh3Vs/DlCDdumJ6MJCyRjfJk41z9gQ+fqcA==}
+  '@rexezuge/errors@1.14.0':
+    resolution: {integrity: sha512-Q0JoG2MIrD/YHK3ffQE8glKEw4Y/rN6vDnalPwmEO37kW+YoEYhZu57Esh75GypC+n7dOZIM6QUpZNZDzlmcXA==}
 
-  '@rexezuge/http@1.13.0':
-    resolution: {integrity: sha512-XUA1Yg37iSY9iUasvJ34PW5Pe1YfdVLHNtTbxJb3vT9QhYnwy8iGefEM4L2f7+DRjXzSlcvtqL7ISsQ01jjPtA==}
+  '@rexezuge/http@1.14.0':
+    resolution: {integrity: sha512-f+eTF4coVIPwURdZPCz5o2coFFbt0CgzsJsTImNhn7Oacq7MmzDXOBuT+OHtWnNE6lfHigLPaJ4ocmixtcRBXQ==}
     peerDependencies:
       chanfana: ^3.4.0
       hono: ^4.13.13
@@ -1055,17 +1055,17 @@ packages:
       hono:
         optional: true
 
-  '@rexezuge/runtime@1.13.0':
-    resolution: {integrity: sha512-Orte68bYoHAgzQ2JSnBjOyaTdJ9NIQ2hUqc4GlAuyNHC/CzqVF2JTVv84Ynnv0sNe+YDEK8SGLpTTGhamtPBeg==}
+  '@rexezuge/runtime@1.14.0':
+    resolution: {integrity: sha512-VyQUOwTPV4L87qit7sufEHIiVGFrIoConRzEH7Ds9LrYgWjrYCuQtOxkNgPrcdjviBq2EJ+gZ48TGx071h/ikQ==}
 
-  '@rexezuge/shared@1.13.0':
-    resolution: {integrity: sha512-EFYEBtldfAWxPsRl9HKhrR2s3LG2+64/VlyBiApfWz3mu1bcdIqVFLRpJ56YW65/BusD7uTBvuximENY98ve2w==}
+  '@rexezuge/shared@1.14.0':
+    resolution: {integrity: sha512-IvDslYB4FD8w/JLm4V3AXQrJryir4EC/BqAWgE0SRv81c+x4hsCElcgJZGH8TQ9yAS11NfL+sYiov7H7bO5OVg==}
 
-  '@rexezuge/testing@1.13.0':
-    resolution: {integrity: sha512-Zxi7E2/dOGY6tM7dbsUJPCq7dAsuHWLUwrb4rfwDXQuWqgo7Stew5EUKv67oNmLtbY3ZMrnRJmwkn+QVg5m3jw==}
+  '@rexezuge/testing@1.14.0':
+    resolution: {integrity: sha512-zVsZH6IoMLuUCSAQhHC7TH0u3AY7LCbcBmoJQVSBmUFw4Zr7Uus9Ydlm4n5cuT+V91kVd6slaNSnpkXMFS8z8g==}
 
-  '@rexezuge/web@1.13.0':
-    resolution: {integrity: sha512-gp1iepkqfaSp0Nrk2GMuuWx6XdDasTQS6wWShXarDFgqOjVS72vGmJjXy1P8sN7Mj+wTUu+la8k3iKHFF97Wfg==}
+  '@rexezuge/web@1.14.0':
+    resolution: {integrity: sha512-zYFW6am1tMdXDB87jluxxWOB3+BIOW7y4CZGLYGgg8gB/Vv4BhDBBWRDmEF7vxbg+4dzpQEOYuhEylftMeQnNA==}
     peerDependencies:
       i18next: ^26.0.0 || ^27.0.0
       lucide-react: ^1.49.0
@@ -3178,17 +3178,17 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@rexezuge/contracts@1.13.0(zod@4.6.5)':
+  '@rexezuge/contracts@1.14.0(zod@4.6.5)':
     optionalDependencies:
       zod: 4.6.5
 
-  '@rexezuge/errors@1.13.0': {}
+  '@rexezuge/errors@1.14.0': {}
 
-  '@rexezuge/http@1.13.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)':
+  '@rexezuge/http@1.14.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)':
     dependencies:
-      '@rexezuge/contracts': 1.13.0(zod@4.6.5)
-      '@rexezuge/errors': 1.13.0
-      '@rexezuge/shared': 1.13.0
+      '@rexezuge/contracts': 1.14.0(zod@4.6.5)
+      '@rexezuge/errors': 1.14.0
+      '@rexezuge/shared': 1.14.0
       jose: 6.2.17
     optionalDependencies:
       chanfana: 3.4.2
@@ -3196,25 +3196,25 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@rexezuge/runtime@1.13.0': {}
+  '@rexezuge/runtime@1.14.0': {}
 
-  '@rexezuge/shared@1.13.0': {}
+  '@rexezuge/shared@1.14.0': {}
 
-  '@rexezuge/testing@1.13.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)':
+  '@rexezuge/testing@1.14.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)':
     dependencies:
-      '@rexezuge/http': 1.13.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)
-      '@rexezuge/runtime': 1.13.0
-      '@rexezuge/shared': 1.13.0
+      '@rexezuge/http': 1.14.0(chanfana@3.4.2)(hono@4.13.16)(zod@4.6.5)
+      '@rexezuge/runtime': 1.14.0
+      '@rexezuge/shared': 1.14.0
     transitivePeerDependencies:
       - chanfana
       - hono
       - zod
 
-  '@rexezuge/web@1.13.0(lucide-react@1.62.0(@types/react@19.3.0)(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.5)':
+  '@rexezuge/web@1.14.0(lucide-react@1.62.0(@types/react@19.3.0)(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.5)':
     dependencies:
-      '@rexezuge/contracts': 1.13.0(zod@4.6.5)
-      '@rexezuge/errors': 1.13.0
-      '@rexezuge/shared': 1.13.0
+      '@rexezuge/contracts': 1.14.0(zod@4.6.5)
+      '@rexezuge/errors': 1.14.0
+      '@rexezuge/shared': 1.14.0
     optionalDependencies:
       lucide-react: 1.62.0(@types/react@19.3.0)(react@19.3.0)
       react: 19.3.0

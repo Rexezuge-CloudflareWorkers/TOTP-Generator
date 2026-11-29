@@ -16,9 +16,6 @@ import { defineWebVitestConfig } from '@rexezuge/tooling/vitest-web';
  */
 export default defineWebVitestConfig({
   scope: '@totp-generator',
-  // eslint-disable-next-line sonarjs/todo-tag -- `TODO(sdk)` marks an SDK gap for the family migration report
-  // TODO(sdk): `contracts` is not in the factory's default package list, so it is named here.
-  packages: ['contracts'],
   plugins: [react()],
   root: new URL('.', import.meta.url).href,
   setupFiles: ['test/web/setup.ts'],

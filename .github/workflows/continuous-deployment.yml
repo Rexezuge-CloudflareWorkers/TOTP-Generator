@@ -17,6 +17,4 @@ jobs:
       contents: read
     uses: Rexezuge-CloudflareWorkers/SDK/.github/workflows/worker-cd.yml@v1
     secrets: inherit
-    with:
-      # `pnpm --filter ... build` in the reusable workflow skips the kit-class check that `pnpm run build` adds.
-      pre-deploy: pnpm run verify:tailwind
+    # The manifest's `features.web.buildScript` (`build`) runs the SPA build plus the kit-class check, so no `pre-deploy` is needed.
