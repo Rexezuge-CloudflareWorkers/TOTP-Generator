@@ -28,12 +28,12 @@
     "deploy": "pnpm run prepare-config && wrangler deploy"
   },
   "devDependencies": {
-    "@rexezuge/errors": "1.9.4",
-    "@rexezuge/http": "1.9.4",
-    "@rexezuge/runtime": "1.9.4",
-    "@rexezuge/shared": "1.9.4",
-    "@rexezuge/tooling": "1.9.4",
-    "@rexezuge/web": "1.9.4",
+    "@rexezuge/errors": "catalog:",
+    "@rexezuge/http": "catalog:",
+    "@rexezuge/runtime": "catalog:",
+    "@rexezuge/shared": "catalog:",
+    "@rexezuge/tooling": "catalog:",
+    "@rexezuge/web": "catalog:",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.6",
