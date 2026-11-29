@@ -1,49 +1,15 @@
-# Upstream Sync — a fork's scheduled pull from the repository it forked.
-#
-# The contract has two sides and they change in the same commit: this workflow
-# publishes `Upstream Sync Integration`, and continuous-integration.yml listens
-# for it. The event is named `Upstream Sync Integration` rather than
-# `Upstream Sync` precisely so it cannot be confused with the
-# `Upstream Sync Deployment` event the deploy workflow listens for — one sync,
-# two dispatches, and the name is what keeps a reader from wiring the wrong one.
-
+# A thin caller: the pipeline lives in Rexezuge-CloudflareWorkers/SDK/.github/workflows/upstream-sync.yml (tag v1).
+# Jobs switch on .rexezuge.jsonc features; change behaviour there or in the SDK, not here.
 name: Upstream Sync
 
 on:
   schedule:
-    # Weekly, Monday 02:00 UTC. Off the hour on purpose: GitHub drops scheduled
-    # workflows that share a minute with high-traffic crons.
-    - cron: '0 2 * * 1'
+    - cron: '17 2 * * 1'
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  sync:
-    if: ${{ github.event.repository.fork }}
-    name: Sync From Upstream
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      - name: Sync Changes
-        id: sync
-        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4
-        with:
-          upstream_sync_repo: Rexezuge-CloudflareWorkers/TOTP-Generator
-          upstream_sync_branch: main
-          target_sync_branch: main
-          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
-          test_mode: false
-
-      - name: Trigger Continuous Integration
-        if: steps.sync.outputs.has_new_commits == 'true'
-        uses: ./.github/actions/retry-step
-        with:
-          command: gh api repos/${{ github.repository }}/dispatches --method POST -f event_type='Upstream Sync Integration'
-          max_attempts: '2'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  upstream-sync:
+    permissions:
+      contents: write
+    uses: Rexezuge-CloudflareWorkers/SDK/.github/workflows/upstream-sync.yml@v1
+    secrets: inherit

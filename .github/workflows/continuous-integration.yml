@@ -1,202 +1,24 @@
-# Continuous Integration — the gate every change passes before it reaches main.
-#
-# Job boundaries follow the family's converged CI: a failure that only one tool
-# can see gets a job that names that tool. `checks` holds the tree-wide reads
-# (typecheck, lint, formatting, god-files); `unit-tests` and `web-tests` are the
-# two suites — the API under the node pool, the SPA under jsdom — and each keeps
-# its own coverage report; `build` proves the SPA bundles and the worker config
-# deploys as a dry run; `dependabot-auto-merge` is the only writer, and it waits
-# for every gate.
-
+# A thin caller: the pipeline lives in Rexezuge-CloudflareWorkers/SDK/.github/workflows/worker-ci.yml (tag v1).
+# Jobs switch on .rexezuge.jsonc features; change behaviour there or in the SDK, not here.
 name: Continuous Integration
 
-permissions:
-  contents: read
-
 on:
-  repository_dispatch:
-    types:
-      - Upstream Sync Integration
-  pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+  repository_dispatch:
+    types: [upstream-sync]
   workflow_dispatch:
 
-concurrency:
-  group: continuous-integration-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  # Typecheck and lint are separate from the gates that follow, because they need
-  # nothing but a checkout while the gates are read-only consumers of the tree.
-  checks:
-    name: Checks
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      - name: Setup Environment
-        uses: ./.github/actions/setup-env
-
-      # `pnpm run typecheck` is `pnpm -r typecheck` plus the `test/`, `functions/`
-      # and `scripts/` projects, which no package's own `tsc` covers.
-      - name: Run Type Check and Lint
-        run: pnpm run typecheck && pnpm run lint
-
-      # Its own step, and read-only, because the lint step cannot catch this:
-      # `pnpm run lint` is `eslint --fix --quiet`, and `--fix` repairs what it can
-      # while `--quiet` suppresses the rest — so CI exits 0 on a tree Prettier
-      # rejects, the repairs land in the runner's checkout, and they are thrown
-      # away. `prettier --check` is the one command that fails instead of
-      # repairing.
-      - name: Check Formatting
-        run: pnpm run format:check
-
-      # A god file still typechecks, still lints, still tests: only the size
-      # budget sees it. The check is the kit's, run from the installed package
-      # rather than a local copy, so the budget and the layer table stay one
-      # source of truth.
-      - name: Check God-Files
-        uses: ./.github/actions/retry-step
-        with:
-          command: pnpm run check:god-files
-          max_attempts: '2'
-
-  unit-tests:
-    name: Unit Tests
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      - name: Setup Environment
-        uses: ./.github/actions/setup-env
-
-      - name: Run API Tests with Coverage
-        uses: ./.github/actions/retry-step
-        with:
-          command: pnpm run test:coverage
-          max_attempts: '2'
-
-      - name: Upload Coverage Report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-report
-          path: coverage/
-          retention-days: 14
-
-  # The SPA's own suite, under its own config: the two Vitest configs partition
-  # the tests rather than each running all of them, so a jsdom suite that would
-  # fail under the node pool cannot hide behind a passing one.
-  web-tests:
-    name: Web Tests
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      - name: Setup Environment
-        uses: ./.github/actions/setup-env
-
-      - name: Run SPA Tests with Coverage
-        uses: ./.github/actions/retry-step
-        with:
-          command: pnpm run test:web:coverage
-          max_attempts: '2'
-
-      - name: Upload SPA Coverage Report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-spa-report
-          path: coverage-spa/
-          retention-days: 14
-
-  # The build gate: the SPA bundle the worker's assets binding serves, and the
-  # worker itself as Wrangler sees it. A dry run catches what typecheck cannot —
-  # a bundle over the size limit, an asset path the template no longer points at.
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      - name: Setup Environment
-        uses: ./.github/actions/setup-env
-
-      - name: Build Web App
-        run: pnpm run build
-
-      - name: Prepare Wrangler Configuration
-        run: pnpm run prepare-config
-
-      - name: Dry Run Worker Build
-        run: pnpm exec wrangler deploy --dry-run
-
-  dependabot-auto-merge:
-    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.state == 'open' && !github.event.repository.fork }}
-    name: Auto-Merge Dependabot PR
-    needs:
-      - checks
-      - unit-tests
-      - web-tests
-      - build
+  worker-ci:
     permissions:
       contents: write
       pull-requests: write
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      # Auto-merge only after every gate above is green, which is what makes it
-      # safe: a dependency bump that breaks the suite waits for a human instead
-      # of merging itself.
-      - name: Enable Auto-Merge
-        uses: ./.github/actions/retry-step
-        with:
-          command: gh pr merge --auto --merge "$PR_URL"
-          max_attempts: '5'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-
-  dispatch-upstream-sync-deployment:
-    if: ${{ github.event_name == 'repository_dispatch' && github.event.action == 'Upstream Sync Integration' }}
-    name: Dispatch Upstream Sync Deployment
-    needs:
-      - checks
-      - unit-tests
-      - web-tests
-      - build
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      # The second half of the upstream-sync contract: a fork's sync runs CI, and
-      # CI — not the sync workflow — is what authorises the deploy.
-      - name: Dispatch Deployment
-        uses: ./.github/actions/retry-step
-        with:
-          command: >
-            printf '{"event_type":"Upstream Sync Deployment","client_payload":{"branch":"%s","sha":"%s"}}\n'
-            "$PAYLOAD_BRANCH" "$PAYLOAD_SHA"
-            | gh api repos/${{ github.repository }}/dispatches --method POST --input -
-          max_attempts: '2'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PAYLOAD_BRANCH: ${{ github.event.client_payload.branch || 'main' }}
-          PAYLOAD_SHA: ${{ github.event.client_payload.sha || github.sha }}
+    uses: Rexezuge-CloudflareWorkers/SDK/.github/workflows/worker-ci.yml@v1
+    secrets: inherit
+    with:
+      # The SPA build plus the kit-class check, then the worker as Wrangler sees it. The reusable `build-web` job
+      # runs `pnpm --filter ... build` only, which skips `verify:tailwind` and the wrangler dry run.
+      extra-gates: |
+        pnpm run build && pnpm run deploy:dry-run
