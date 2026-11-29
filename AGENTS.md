@@ -2,16 +2,17 @@
 
 ## Project Structure
 
-A pnpm workspace with two packages and three TypeScript projects outside them:
+A pnpm workspace with three packages and three TypeScript projects outside them. The family conventions and charter live in the SDK repo (`docs/conventions.md`, `docs/design-charter.md`, `docs/workflows.md`); this file only records what is specific to this repo.
 
-- **`apps/api/`** — the Cloudflare Worker: a Hono app with chanfana OpenAPI routes, otplib generation, the error envelope, security headers and the rate limit (`@totp-generator/api`).
+- **`packages/contracts/`** — the two endpoints as `@rexezuge/contracts` definitions (zod schemas, defaults, messages), shared by the worker and the SPA (`@totp-generator/contracts`).
+- **`apps/api/`** — the Cloudflare Worker: `createApiApp` from `@rexezuge/http/hono` registering the contract, plus otplib generation (`@totp-generator/api`).
 - **`apps/web/`** — the React SPA: Vite + TailwindCSS v4 + React 19 on `@rexezuge/web` components (`@totp-generator/web`).
 - **`functions/[[path]].ts`** — the Cloudflare Pages Function that proxies `/generate-totp`, `/generate-totp-batch`, `/docs` and `/openapi.json` to the worker over the `API_WORKER` service binding.
 - **`test/`** — the two suites. `test/api` runs under the node pool and aliases `@totp-generator/api` to `apps/api/src`; `test/web` runs under jsdom against `apps/web/src`.
 - **`scripts/prepare-wrangler-config.ts`** — materialises `wrangler.jsonc` from `apps/api/wrangler.template.jsonc`.
 - **`scripts/verify-tailwind-kit.ts`** — fails the build when the kit's Tailwind classes are absent from the emitted CSS.
 
-The kit is `@rexezuge/*` 1.9.2, pinned by this repo's own `pnpm-workspace.yaml` overrides.
+The kit is `@rexezuge/*`, pinned in the `catalog:` of `pnpm-workspace.yaml`. `.rexezuge.jsonc` is the family manifest (layers, coverage floor); `pnpm exec rexezuge doctor` scores conformance and `rexezuge sync` repairs it. `@rexezuge/cli` and `@rexezuge/tooling` are TEMPORARY `link:../SDK/packages/*` entries in the root `package.json` until they are published.
 
 ## Key Commands
 
@@ -45,22 +46,19 @@ pnpm run deploy:dry-run      # the same bundle, no upload
 
 ## Architecture Notes
 
-- **Worker entry**: `apps/api/src/TotpWorker.ts` (an `AbstractEntrypointWorker`): `cors()` → `securityHeaders(isSensitivePath)` → `rateLimit(…)` → chanfana routes → `app.notFound` / `app.onError`. `apps/api/src/index.ts` exports it.
-- **Errors**: routes throw `BadRequestError`; chanfana rethrows (`raiseOnError`), so `app.onError` is the single boundary. It maps through `BaseRoute.toErrorResponse` to the `{Exception:{Type,Message}}` envelope and logs only 5xx (`reportUnhandled`), because a 5xx message is masked for the client.
-- **Rate limit**: 60 requests per minute per client address, per isolate. The `RATE_LIMIT_*` constants and `isSensitivePath` live in `TotpWorker.ts` and are asserted by the worker tests.
-- **SPA**: `lib/otp.ts` holds the pure helpers, `lib/api.ts` the fetch client, `hooks/useTotpBatch.ts` the state machine (500 ms debounce, 1 s countdown tick, rollover refetch keyed on the step, abort of superseded requests, error notice), and `components/` the three cards. The auto-refresh preference persists in `localStorage` under `totp-generator:auto-refresh`.
+- **Worker entry**: `apps/api/src/TotpWorker.ts` (an `AbstractEntrypointWorker`) builds the app with `createApiApp` (fixed slot order: request id, security headers, CORS, hardening, IP rate limit, hooks, routes) and `routes.ts` registers the contract with `registerContract`. `apps/api/src/index.ts` exports it.
+- **Errors**: the kit's error boundary maps every thrown value to the `{Exception:{Type,Message}}` envelope. Validation failures name the first issue (`Invalid request: query.key: …`); 5xx messages are masked and the log line is static (type, status, request id), never the caught value, because a failure here can carry the caller's key.
+- **Rate limit**: 60 requests per minute per client address, per isolate. The `RATE_LIMIT_*` constants and `isSensitivePath` live in `TotpWorker.ts` and are asserted by the worker tests. `Cache-Control: no-store` on the two routes comes from a `beforeAuth` hook (see its `TODO(sdk)`).
+- **Content type**: `POST /generate-totp-batch` must be `application/json` (415 otherwise).
+- **SPA**: `lib/otp.ts` holds the pure helpers, `lib/api.ts` the `createContractClient` wrapper, `hooks/useTotpBatch.ts` the state machine (500 ms debounce, 1 s countdown tick, rollover refetch keyed on the step, abort of superseded requests, error notice), and `components/` the three cards. The auto-refresh preference persists in `localStorage` under `totp-generator:auto-refresh`.
 - **Pages routing**: `apps/web/public/_routes.json` decides which paths hit the Function; the rest are served as static assets.
 
 ## CI/CD
 
-- **`continuous-integration.yml`** — on pull requests, pushes to `main`, manual dispatch, and the fork-sync dispatch. Jobs: `checks`, `unit-tests`, `web-tests`, `build` (SPA bundle + `wrangler deploy --dry-run`), `dependabot-auto-merge` (the only writer, waits for every gate) and `dispatch-upstream-sync-deployment`.
-- **`continuous-deployment.yml`** — after CI succeeds on `main`, on the `Upstream Sync Deployment` dispatch, or manually. Jobs: `deploy-worker` and `deploy-pages`. Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Optional variable: `CLOUDFLARE_PAGES_PROJECT_NAME` (default `totp-generator-app`).
-- **`upstream-sync.yml`** — forks only, weekly: pulls from upstream and dispatches `Upstream Sync Integration` at CI so the deploy is authorised by a CI run, not by the sync.
-- **`backup-main.yml`** — mirrors `main` to Azure DevOps and/or GitLab when the `BACKUP_REPO_*` secrets are set; skips entirely otherwise.
-- **Node 24**, pnpm from the root `packageManager` field.
+All four workflows in `.github/workflows/` are thin callers of the SDK's reusable workflows (`worker-ci`, `worker-cd`, `backup-main`, `version-update`, `upstream-sync`, tag `v1`); `rexezuge sync --write` regenerates them. This repo's additions are `extra-gates` on CI (`pnpm run build && pnpm run deploy:dry-run`: the SPA build with the Tailwind kit check, then the worker as Wrangler sees it) and `pre-deploy: pnpm run verify:tailwind` on CD. Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; optional variable `CLOUDFLARE_PAGES_PROJECT_NAME` (default `<manifest name>-web`; set it to `totp-generator-app` to keep the existing Pages project). **Node 24**, pnpm from the root `packageManager` field.
 
 ## TypeScript Configs
 
-- Root `tsconfig.json` holds the shared options; `apps/api/tsconfig.json` and `apps/web/tsconfig.json` are the two packages.
+- Every tsconfig extends a `@rexezuge/tooling/tsconfig/*` preset; `apps/web` overrides `lib` to ES2021 (see its `TODO(sdk)`).
 - `test/tsconfig.json` aliases the two apps by package name and includes the generated worker types plus the API's `types.d.ts`.
 - `functions/tsconfig.json` covers the Pages entrypoint; `scripts/tsconfig.json` covers the build script and needs `allowImportingTsExtensions` because it imports `@rexezuge/tooling`'s shipped `src/` directly.
