@@ -12,7 +12,8 @@
     "@rexezuge/web": "catalog:",
     "lucide-react": "1.62.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "@totp-generator/contracts": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.4",

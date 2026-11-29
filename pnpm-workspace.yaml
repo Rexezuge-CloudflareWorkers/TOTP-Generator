@@ -1,5 +1,6 @@
 packages:
   - 'apps/*'
+  - 'packages/*'
 
 allowBuilds:
   esbuild: true
@@ -26,6 +27,7 @@ overrides:
   zod: 4.6.5
 
 catalog:
+  '@rexezuge/contracts': 1.13.0
   '@rexezuge/errors': 1.13.0
   '@rexezuge/http': 1.13.0
   '@rexezuge/runtime': 1.13.0

@@ -1,5 +1,7 @@
-import { createApiClient } from '@rexezuge/web';
-import type { ApiClient, FetchFn } from '@rexezuge/web';
+import { createContractClient } from '@rexezuge/web';
+import type { FetchFn } from '@rexezuge/web';
+import { totpContract } from '@totp-generator/contracts';
+import type { TotpAlgorithm, TotpBatchResponse } from '@totp-generator/contracts';
 import { buildOffsets } from './otp';
 
 /**
@@ -17,17 +19,9 @@ export interface TotpBatchRequest {
   algorithm: string;
 }
 
-export interface TotpBatchEntry {
-  offset: number;
-  otp: string;
-}
+export type { TotpBatchEntry, TotpBatchResponse } from '@totp-generator/contracts';
 
-export interface TotpBatchResponse {
-  otps: TotpBatchEntry[];
-  remaining: number;
-}
-
-export const TOTP_BATCH_PATH = '/generate-totp-batch';
+export const TOTP_BATCH_PATH = totpContract.generateTotpBatch.path;
 
 export interface TotpApi {
   generateBatch(request: TotpBatchRequest, signal?: AbortSignal): Promise<TotpBatchResponse>;
@@ -41,15 +35,14 @@ export interface TotpApi {
  * exercised.
  */
 export function createTotpApi(fetchFn: FetchFn): TotpApi {
-  const client: ApiClient = createApiClient(fetchFn);
+  const client = createContractClient(totpContract, { fetchFn });
 
   return {
     generateBatch(request, signal) {
-      return client.request<TotpBatchResponse>(TOTP_BATCH_PATH, {
-        method: 'POST',
-        body: { ...request, offsets: buildOffsets(request.period) },
-        signal,
-      });
+      return client.generateTotpBatch(
+        { body: { ...request, algorithm: request.algorithm as TotpAlgorithm, offsets: buildOffsets(request.period) } },
+        { signal },
+      );
     },
   };
 }

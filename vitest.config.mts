@@ -13,6 +13,9 @@ import { defineUnitVitestConfig } from '@rexezuge/tooling/vitest';
  */
 export default defineUnitVitestConfig({
   scope: '@totp-generator',
+  // eslint-disable-next-line sonarjs/todo-tag -- `TODO(sdk)` marks an SDK gap for the family migration report
+  // TODO(sdk): `contracts` is not in the factory's default package list, so it is named here.
+  packages: ['contracts'],
   aliases: [{ find: '@totp-generator/api', replacement: fileURLToPath(new URL('apps/api/src', import.meta.url)) }],
   root: new URL('.', import.meta.url).href,
   coverageInclude: ['apps/api/src/**/*.ts'],

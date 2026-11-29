@@ -8,8 +8,9 @@
     "web": { "pages": true, "spaShell": false },
   },
   "layers": [
-    { "name": "api", "dir": "apps/api", "mayImport": [], "http": true },
-    { "name": "web", "dir": "apps/web", "mayImport": [], "browser": true },
+    { "name": "contracts", "dir": "packages/contracts", "mayImport": [] },
+    { "name": "api", "dir": "apps/api", "mayImport": ["contracts"], "http": true },
+    { "name": "web", "dir": "apps/web", "mayImport": ["contracts"], "browser": true },
   ],
   "quality": {
     "coverage": { "lines": 100, "branches": 100, "functions": 100, "statements": 100 },

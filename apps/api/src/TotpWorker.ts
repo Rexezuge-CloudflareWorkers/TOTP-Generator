@@ -1,11 +1,7 @@
-import { NotFoundError, ServiceError } from '@rexezuge/errors';
-import { BaseRoute, rateLimit, securityHeaders } from '@rexezuge/http';
-import { AbstractEntrypointWorker, BASE_WORKER_MESSAGES } from '@rexezuge/runtime';
-import { fromHono } from 'chanfana';
-import { Hono } from 'hono';
-import { cors } from 'hono/cors';
-import { GenerateTOTPRoute } from './endpoints/api/get';
-import { GenerateTOTPBatchRoute } from './endpoints/api/postBatch';
+import { AbstractEntrypointWorker, createLogger } from '@rexezuge/runtime';
+import { createApiApp } from '@rexezuge/http/hono';
+import type { ApiApp } from '@rexezuge/http/hono';
+import { registerTotpRoutes } from './routes';
 
 /**
  * The API's two routes.
@@ -35,58 +31,40 @@ export const RATE_LIMIT_KEY_PREFIX = 'totp-generator';
 
 /**
  * Whether a pathname is one of the secret-bearing routes.
- *
- * Deliberately not `sensitivePaths(...)`: that helper normalises each prefix to
- * `<prefix>/` so it can match *subpaths*, and both of this API's routes are the
- * exact path — the helper would return `false` for the only paths that matter.
  */
 export function isSensitivePath(pathname: string): boolean {
   return API_PATHS.includes(pathname);
 }
 
 export class TotpWorker extends AbstractEntrypointWorker {
-  private readonly app: Hono;
-
-  public constructor() {
-    super();
-
-    const app = new Hono();
-
+  private readonly app: ApiApp<Env> = createApiApp<Env>({
+    logger: (env) => createLogger('api', 'Rexezuge-CloudflareWorkers/TOTP-Generator', env),
     // Public API: the SPA runs from this origin on the worker deployment and
     // from a second one on Pages, so cross-origin callers keep working.
-    app.use('*', cors());
-    app.use('*', securityHeaders(isSensitivePath));
-    app.use('*', rateLimit({ windowMs: RATE_LIMIT_WINDOW_MS, max: RATE_LIMIT_MAX_REQUESTS, keyPrefix: RATE_LIMIT_KEY_PREFIX }));
+    cors: { origin: '*' },
+    // eslint-disable-next-line sonarjs/todo-tag -- the `TODO(sdk)` marker is how SDK gaps are tracked for the family migration
+    // TODO(sdk): `sensitivePaths` is prefix-only (`/generate-totp` becomes `/generate-totp/`), so these two exact
+    // routes would not get `Cache-Control: no-store`. The `beforeAuth` hook below sets it explicitly until the
+    // option accepts a predicate.
+    sensitivePaths: [],
+    hooks: {
+      beforeAuth: [
+        async (c, next): Promise<void> => {
+          await next();
+          if (isSensitivePath(c.req.path)) {
+            c.header('Cache-Control', 'no-store');
+          }
+        },
+      ],
+    },
+    // Both secret-bearing routes are public, so the JSON content-type guard (default: `/user/*`, `/api/*`) is
+    // pointed at the one mutation.
+    hardening: { contentType: { paths: ['/generate-totp-batch'] } },
+    rateLimits: [{ path: '*', keyPrefix: RATE_LIMIT_KEY_PREFIX, windowMs: RATE_LIMIT_WINDOW_MS, max: RATE_LIMIT_MAX_REQUESTS, key: 'ip' }],
+    routes: registerTotpRoutes,
+  });
 
-    const openapi = fromHono(app, { docs_url: '/docs' });
-    openapi.get('/generate-totp', GenerateTOTPRoute);
-    openapi.post('/generate-totp-batch', GenerateTOTPBatchRoute);
-
-    app.notFound((c) => BaseRoute.toErrorResponse(new NotFoundError('No route matches this request.'), c));
-
-    // One boundary for every thrown value. Chanfana rethrows what a route
-    // throws (`raiseOnError`), so a `BadRequestError` from validation and an
-    // unexpected failure arrive here the same way; the mapper decides the
-    // status and the envelope, and only a 5xx is logged — its message is masked
-    // for the client, so the log is the only place it survives.
-    app.onError((error, c) => {
-      if (ServiceError.from(error).status >= 500) {
-        this.reportUnhandled(BASE_WORKER_MESSAGES.fetch, error);
-      }
-
-      return BaseRoute.toErrorResponse(error, c);
-    });
-
-    this.app = app;
-  }
-
-  protected async onRequest(request: Request): Promise<Response> {
-    return this.app.fetch(request);
-  }
-
-  protected async onScheduled(): Promise<void> {
-    // This worker declares no cron triggers, so the platform never dispatches
-    // here; the method exists because the base requires it, and an empty body
-    // is the true statement about the schedule.
+  protected onRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    return Promise.resolve(this.app.fetch(request, env, ctx));
   }
 }
