@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/@rexezuge/tooling/schema/manifest.schema.json",
+  "name": "totp-generator",
+  "scope": "@totp-generator",
+  "features": {
+    // The SPA ships as Worker assets and as a Pages project proxying to the worker.
+    // No embedded SPA shell: the worker serves apps/web/dist through `assets`.
+    "web": { "pages": true, "spaShell": false },
+  },
+  "layers": [
+    { "name": "api", "dir": "apps/api", "mayImport": [], "http": true },
+    { "name": "web", "dir": "apps/web", "mayImport": [], "browser": true },
+  ],
+  "quality": {
+    "coverage": { "lines": 100, "branches": 100, "functions": 100, "statements": 100 },
+  },
+}

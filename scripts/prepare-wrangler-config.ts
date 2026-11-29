@@ -12,6 +12,11 @@
  * or secret store, and the explicit empty map is the statement of that fact —
  * omitting the argument would silently provision the kit's example cache
  * namespace instead.
+ *
+ * TODO(sdk): replace this file with `rexezuge prepare-wrangler` (and delete it) once that command can be told a
+ * repo has no KV. It calls `provisionWranglerResources()` with the kit's default `{ CACHE }` namespace map, so
+ * on this repo it would inject a `CACHE` KV binding and create a namespace the worker never reads. The reusable
+ * `worker-cd.yml` also hard-codes that command, so the CD caller is blocked on the same SDK fix.
  */
 import {
   applyTopLevelPatch,
