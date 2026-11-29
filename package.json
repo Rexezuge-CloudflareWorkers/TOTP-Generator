@@ -28,11 +28,13 @@
     "deploy": "pnpm run prepare-config && wrangler deploy"
   },
   "devDependencies": {
+    "@rexezuge/cli": "link:../SDK/packages/cli",
     "@rexezuge/errors": "catalog:",
     "@rexezuge/http": "catalog:",
     "@rexezuge/runtime": "catalog:",
     "@rexezuge/shared": "catalog:",
-    "@rexezuge/tooling": "catalog:",
+    "@rexezuge/testing": "catalog:",
+    "@rexezuge/tooling": "link:../SDK/packages/tooling",
     "@rexezuge/web": "catalog:",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",

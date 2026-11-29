@@ -26,9 +26,9 @@ overrides:
   zod: 4.6.5
 
 catalog:
-  '@rexezuge/errors': 1.9.4
-  '@rexezuge/http': 1.9.4
-  '@rexezuge/runtime': 1.9.4
-  '@rexezuge/shared': 1.9.4
-  '@rexezuge/tooling': 1.9.4
-  '@rexezuge/web': 1.9.4
+  '@rexezuge/errors': 1.13.0
+  '@rexezuge/http': 1.13.0
+  '@rexezuge/runtime': 1.13.0
+  '@rexezuge/shared': 1.13.0
+  '@rexezuge/testing': 1.13.0
+  '@rexezuge/web': 1.13.0
