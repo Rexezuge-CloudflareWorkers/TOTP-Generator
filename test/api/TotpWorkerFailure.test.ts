@@ -8,7 +8,7 @@ import worker from '@totp-generator/api';
  * `vi.mock` is per-file, so the only way to make generation fail in a way that
  * is *not* the caller's fault is to replace the resolver here and leave the
  * real one alone for every other suite. The assertion the file exists for: the
- * raw failure is reported to the operator and never reaches the client.
+ * raw failure never reaches the client or the log.
  */
 
 const { generateSingleTotp } = vi.hoisted(() => ({ generateSingleTotp: vi.fn() }));
@@ -31,6 +31,16 @@ function fetchWorker(path: string, init?: RequestInit): Promise<Response> {
   return worker.fetch(new Request(`https://totp.example${path}`, init), {} as Env, createContext());
 }
 
+/**
+The kit's error boundary logs a static message with `type`, `status` and `requestId`, never the caught value:
+a failure here can carry the caller's secret key, so the raw text must not survive anywhere.
+*/
+function expectStaticLog(): void {
+  const logged = JSON.stringify(consoleErrorSpy.mock.calls);
+  expect(logged).toContain('Request failed with a server error');
+  expect(logged).not.toContain(RAW_FAILURE);
+}
+
 beforeEach(() => {
   resetRateLimitForTests();
   consoleErrorSpy.mockClear();
@@ -47,7 +57,7 @@ afterEach(() => {
 });
 
 describe('an unexpected generation failure', () => {
-  it('is masked as a 500 and the raw message survives only in the log', async () => {
+  it('is masked as a 500 and the raw message reaches neither the client nor the log', async () => {
     const response = await fetchWorker(`/generate-totp?key=${RFC6238_KEY}`);
 
     expect(response.status).toBe(500);
@@ -57,7 +67,7 @@ describe('an unexpected generation failure', () => {
     });
     expect(body).not.toContain(RAW_FAILURE);
 
-    expect(String(consoleErrorSpy.mock.calls)).toContain(RAW_FAILURE);
+    expectStaticLog();
   });
 
   it('takes the same path for the batch route', async () => {
@@ -73,6 +83,6 @@ describe('an unexpected generation failure', () => {
       Exception: { Type: 'InternalError', Message: INTERNAL_SERVER_MESSAGE },
     });
     expect(body).not.toContain(RAW_FAILURE);
-    expect(String(consoleErrorSpy.mock.calls)).toContain(RAW_FAILURE);
+    expectStaticLog();
   });
 });

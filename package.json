@@ -19,21 +19,25 @@
     "test:coverage": "vitest run --coverage",
     "test:web": "vitest run --config vitest.web.config.mts",
     "test:web:coverage": "vitest run --config vitest.web.config.mts --coverage",
-    "check:god-files": "tsx node_modules/@rexezuge/tooling/src/scripts/check-god-files.ts --fail-on-hard",
+    "check:god-files": "rexezuge god-files --fail-on-hard",
     "lint": "eslint --fix --quiet .",
     "typegen": "wrangler types --config ./apps/api/wrangler.template.jsonc --env-interface CloudflareEnv",
-    "prepare-config": "tsx scripts/prepare-wrangler-config.ts",
+    "prepare-config": "rexezuge prepare-wrangler",
     "dev": "wrangler dev",
     "deploy:dry-run": "pnpm run prepare-config && wrangler deploy --dry-run",
-    "deploy": "pnpm run prepare-config && wrangler deploy"
+    "deploy": "pnpm run prepare-config && wrangler deploy",
+    "lint:check": "eslint --quiet .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
-    "@rexezuge/errors": "1.9.4",
-    "@rexezuge/http": "1.9.4",
-    "@rexezuge/runtime": "1.9.4",
-    "@rexezuge/shared": "1.9.4",
-    "@rexezuge/tooling": "1.9.4",
-    "@rexezuge/web": "1.9.4",
+    "@rexezuge/cli": "catalog:",
+    "@rexezuge/errors": "catalog:",
+    "@rexezuge/http": "catalog:",
+    "@rexezuge/runtime": "catalog:",
+    "@rexezuge/shared": "catalog:",
+    "@rexezuge/testing": "catalog:",
+    "@rexezuge/tooling": "catalog:",
+    "@rexezuge/web": "catalog:",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.6",
@@ -61,5 +65,6 @@
     "vitest": "4.1.11",
     "wrangler": "4.147.0",
     "zod": "4.6.7"
-  }
+  },
+  "prettier": "@rexezuge/tooling/prettier"
 }

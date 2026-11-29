@@ -1,5 +1,6 @@
 packages:
   - 'apps/*'
+  - 'packages/*'
 
 allowBuilds:
   esbuild: true
@@ -15,26 +16,7 @@ allowBuilds:
 minimumReleaseAge: 0
 
 overrides:
-  # One copy of every kit package, always.
-  #
-  # The kit versions in lockstep, but a publish does not reach the registry
-  # atomically: mid-window, `@rexezuge/tooling@1.9.2` can carry a dependency on
-  # `@rexezuge/d1@1.9.1` while this repo asks for 1.9.2 directly, and pnpm
-  # installs both.
-  #
-  # Two copies of a package that identifies its types with `instanceof` is a
-  # silent correctness bug, not a version warning: a `ServiceError` thrown
-  # inside one copy is not a `ServiceError` as far as the other copy's boundary
-  # is concerned, so every catch that narrows on the taxonomy falls through to a
-  # masked 500.
-  '@rexezuge/d1': 1.9.2
-  '@rexezuge/errors': 1.9.2
-  '@rexezuge/http': 1.9.2
-  '@rexezuge/runtime': 1.9.2
-  '@rexezuge/shared': 1.9.2
-  '@rexezuge/tooling': 1.9.2
-  '@rexezuge/web': 1.9.2
-  # One copy of zod, and for the same reason.
+  # One copy of zod.
   #
   # chanfana types a route's request body through *its own* zod, and
   # `@asteasolutions/zod-to-openapi` augments that module's `ZodType` interface
@@ -43,3 +25,14 @@ overrides:
   # to `OpenAPIRouteSchema['request']['body']` with "Property 'openapi' is
   # missing", an error that names neither the duplicate nor the fix.
   zod: 4.6.5
+
+catalog:
+  '@rexezuge/cli': 1.15.0
+  '@rexezuge/contracts': 1.15.0
+  '@rexezuge/errors': 1.15.0
+  '@rexezuge/http': 1.15.0
+  '@rexezuge/runtime': 1.15.0
+  '@rexezuge/shared': 1.15.0
+  '@rexezuge/testing': 1.15.0
+  '@rexezuge/tooling': 1.15.0
+  '@rexezuge/web': 1.15.0

@@ -117,7 +117,7 @@ describe('GET /generate-totp', () => {
     expect(await response.json()).toEqual({
       Exception: {
         Type: 'BadRequest',
-        Message: 'Invalid request parameters: key: Key must be at least 16 characters long.',
+        Message: 'Invalid request: query.key: Key must be at least 16 characters long.',
       },
     });
   });
@@ -155,7 +155,7 @@ describe('GET /generate-totp', () => {
     expect(await response.json()).toEqual({
       Exception: {
         Type: 'BadRequest',
-        Message: 'Invalid request parameters: algorithm: Invalid option: expected one of "SHA-1"|"SHA-256"|"SHA-512"',
+        Message: 'Invalid request: query.algorithm: Invalid option: expected one of "SHA-1"|"SHA-256"|"SHA-512"',
       },
     });
   });
@@ -167,7 +167,7 @@ describe('GET /generate-totp', () => {
     expect(await response.json()).toEqual({
       Exception: {
         Type: 'BadRequest',
-        Message: 'Invalid request parameters: period: Period must be between 10 and 60 seconds.',
+        Message: 'Invalid request: query.period: Period must be between 10 and 60 seconds.',
       },
     });
   });
@@ -179,7 +179,7 @@ describe('GET /generate-totp', () => {
     expect(await response.json()).toEqual({
       Exception: {
         Type: 'BadRequest',
-        Message: 'Invalid request parameters: timeOffset: Time offset must be between -3600 and 3600 seconds.',
+        Message: 'Invalid request: query.timeOffset: Time offset must be between -3600 and 3600 seconds.',
       },
     });
   });
@@ -270,7 +270,7 @@ describe('POST /generate-totp-batch', () => {
     expect(await response.json()).toEqual({
       Exception: {
         Type: 'BadRequest',
-        Message: 'Invalid request parameters: offsets: At least one offset is required.',
+        Message: 'Invalid request: body.offsets: At least one offset is required.',
       },
     });
   });
@@ -282,19 +282,30 @@ describe('POST /generate-totp-batch', () => {
     expect(await response.json()).toEqual({
       Exception: {
         Type: 'BadRequest',
-        Message: expect.stringContaining('Invalid request parameters: key: Key must be at least 16 characters long.'),
+        Message: expect.stringContaining('Invalid request: body.key: Key must be at least 16 characters long.'),
       },
     });
   });
 
-  it('treats a body that is not an object like one too', async () => {
+  it('rejects a body that is not declared as JSON with a 415', async () => {
+    const response = await fetchWorker('/generate-totp-batch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ key: RFC6238_KEY }),
+    });
+
+    expect(response.status).toBe(415);
+    expect(await response.json()).toEqual({ Exception: { Type: 'UnsupportedMediaType', Message: expect.any(String) } });
+  });
+
+  it('rejects a body that is not an object', async () => {
     const response = await postBatch(42);
 
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({
       Exception: {
         Type: 'BadRequest',
-        Message: expect.stringContaining('Invalid request parameters: key: Key must be at least 16 characters long.'),
+        Message: expect.stringContaining('Invalid request: body: '),
       },
     });
   });
@@ -318,7 +329,7 @@ describe('the worker boundary', () => {
 
     expect(response.status).toBe(404);
     expect(await response.json()).toEqual({
-      Exception: { Type: 'NotFound', Message: 'No route matches this request.' },
+      Exception: { Type: 'NotFound', Message: 'No route matches GET /no-such-route.' },
     });
   });
 

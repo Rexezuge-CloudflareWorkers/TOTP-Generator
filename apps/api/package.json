@@ -7,13 +7,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@rexezuge/errors": "1.9.4",
-    "@rexezuge/http": "1.9.4",
-    "@rexezuge/runtime": "1.9.4",
+    "@rexezuge/errors": "catalog:",
+    "@rexezuge/http": "catalog:",
+    "@rexezuge/runtime": "catalog:",
     "chanfana": "3.4.2",
     "hono": "4.13.16",
     "otplib": "13.6.0",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@totp-generator/contracts": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "26.6.6",
