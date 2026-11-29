@@ -29,33 +29,14 @@ export const RATE_LIMIT_MAX_REQUESTS = 60;
 
 export const RATE_LIMIT_KEY_PREFIX = 'totp-generator';
 
-/**
- * Whether a pathname is one of the secret-bearing routes.
- */
-export function isSensitivePath(pathname: string): boolean {
-  return API_PATHS.includes(pathname);
-}
-
 export class TotpWorker extends AbstractEntrypointWorker {
   private readonly app: ApiApp<Env> = createApiApp<Env>({
     logger: (env) => createLogger('api', 'Rexezuge-CloudflareWorkers/TOTP-Generator', env),
     // Public API: the SPA runs from this origin on the worker deployment and
     // from a second one on Pages, so cross-origin callers keep working.
     cors: { origin: '*' },
-    // TODO(sdk): the published @rexezuge/http 1.14.0 `sensitivePaths` is prefix-only (`/generate-totp` becomes
-    // `/generate-totp/`); exact matching is on fix/pilot-feedback but unreleased. Once a release carries it, replace
-    // `sensitivePaths: []` and the `beforeAuth` hook below with `sensitivePaths: [...API_PATHS]`.
-    sensitivePaths: [],
-    hooks: {
-      beforeAuth: [
-        async (c, next): Promise<void> => {
-          await next();
-          if (isSensitivePath(c.req.path)) {
-            c.header('Cache-Control', 'no-store');
-          }
-        },
-      ],
-    },
+    // Exact-match: the two secret-bearing routes get `Cache-Control: no-store`.
+    sensitivePaths: [...API_PATHS],
     // Both secret-bearing routes are public, so the JSON content-type guard (default: `/user/*`, `/api/*`) is
     // pointed at the one mutation.
     hardening: { contentType: { paths: ['/generate-totp-batch'] } },
