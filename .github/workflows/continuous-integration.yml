@@ -16,7 +16,6 @@ jobs:
       contents: write
       pull-requests: write
     uses: Rexezuge-CloudflareWorkers/SDK/.github/workflows/worker-ci.yml@v1
-    secrets: inherit
     with:
       # The worker as Wrangler sees it (the reusable `build-web` job runs the manifest's `buildScript`, which includes
       # the kit-class check, but not the wrangler dry run; the dry run needs the built SPA in this job).
