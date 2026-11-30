@@ -16,5 +16,7 @@ jobs:
     permissions:
       contents: read
     uses: Rexezuge-CloudflareWorkers/SDK/.github/workflows/worker-cd.yml@v1
-    secrets: inherit
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     # The manifest's `features.web.buildScript` (`build`) runs the SPA build plus the kit-class check, so no `pre-deploy` is needed.
