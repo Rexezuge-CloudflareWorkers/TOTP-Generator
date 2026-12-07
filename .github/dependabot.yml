@@ -16,6 +16,12 @@ updates:
       kit:
         patterns:
           - '@rexezuge/*'
+      react:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
+          - '@types/react-dom'
       toolchain:
         patterns:
           - 'typescript'
