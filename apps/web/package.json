@@ -10,7 +10,7 @@
   "dependencies": {
     "@rexezuge/errors": "catalog:",
     "@rexezuge/web": "catalog:",
-    "lucide-react": "1.82.0",
+    "lucide-react": "1.87.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@totp-generator/contracts": "workspace:*"
