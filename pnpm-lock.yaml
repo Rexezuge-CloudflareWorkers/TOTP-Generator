@@ -7,32 +7,32 @@ settings:
 catalogs:
   default:
     '@rexezuge/cli':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
     '@rexezuge/contracts':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
     '@rexezuge/errors':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
     '@rexezuge/http':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
     '@rexezuge/runtime':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
     '@rexezuge/shared':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
     '@rexezuge/testing':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
     '@rexezuge/tooling':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
     '@rexezuge/web':
-      specifier: 1.22.1
-      version: 1.22.1
+      specifier: 2.0.0
+      version: 2.0.0
 
 overrides:
   zod: 4.6.5
@@ -43,28 +43,28 @@ importers:
     devDependencies:
       '@rexezuge/cli':
         specifier: 'catalog:'
-        version: 1.22.1(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)
+        version: 2.0.0(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)
       '@rexezuge/errors':
         specifier: 'catalog:'
-        version: 1.22.1
+        version: 2.0.0
       '@rexezuge/http':
         specifier: 'catalog:'
-        version: 1.22.1(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
+        version: 2.0.0(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
       '@rexezuge/runtime':
         specifier: 'catalog:'
-        version: 1.22.1
+        version: 2.0.0
       '@rexezuge/shared':
         specifier: 'catalog:'
-        version: 1.22.1
+        version: 2.0.0
       '@rexezuge/testing':
         specifier: 'catalog:'
-        version: 1.22.1(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
+        version: 2.0.0(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
       '@rexezuge/tooling':
         specifier: 'catalog:'
-        version: 1.22.1(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(jsonc-parser@3.3.1)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)
+        version: 2.0.0(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(jsonc-parser@3.3.1)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)
       '@rexezuge/web':
         specifier: 'catalog:'
-        version: 1.22.1(lucide-react@1.87.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.5)
+        version: 2.0.0(lucide-react@1.87.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.5)
       '@testing-library/jest-dom':
         specifier: 7.0.1
         version: 7.0.1(@testing-library/dom@10.4.2)(vitest@4.1.11)
@@ -151,13 +151,13 @@ importers:
     dependencies:
       '@rexezuge/errors':
         specifier: 'catalog:'
-        version: 1.22.1
+        version: 2.0.0
       '@rexezuge/http':
         specifier: 'catalog:'
-        version: 1.22.1(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
+        version: 2.0.0(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
       '@rexezuge/runtime':
         specifier: 'catalog:'
-        version: 1.22.1
+        version: 2.0.0
       '@totp-generator/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -185,10 +185,10 @@ importers:
     dependencies:
       '@rexezuge/errors':
         specifier: 'catalog:'
-        version: 1.22.1
+        version: 2.0.0
       '@rexezuge/web':
         specifier: 'catalog:'
-        version: 1.22.1(lucide-react@1.87.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.5)
+        version: 2.0.0(lucide-react@1.87.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.5)
       '@totp-generator/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -231,7 +231,7 @@ importers:
     dependencies:
       '@rexezuge/contracts':
         specifier: 'catalog:'
-        version: 1.22.1(zod@4.6.5)
+        version: 2.0.0(zod@4.6.5)
       zod:
         specifier: 4.6.5
         version: 4.6.5
@@ -1006,27 +1006,27 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@rexezuge/cli@1.22.1':
-    resolution: {integrity: sha512-bmzlt+oBJ1OUQ4MBljFnPp1Yzm7G29HuLbc/4ws8DIZSuimUaKmz6Mq7bxbJ1vno5ek67dDqDsPT4wvZxzqTkw==}
+  '@rexezuge/cli@2.0.0':
+    resolution: {integrity: sha512-0GM7VlFmQRyIKJ3YgpAu57Bj/RbyCSsMZ4lL7viyllvg4PcHmCywHUM4dQjgfq2Jl6byDGftJCDliXuPN4FQ4w==}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@rexezuge/contracts@1.22.1':
-    resolution: {integrity: sha512-C08wPQ+xCTJr5da6HmC8eFMuNcDF3raKKeCbRfhU6moEwNJ0Hfc3S/EObhuuBSPvupmiviXcz72uPcol/V3WLA==}
+  '@rexezuge/contracts@2.0.0':
+    resolution: {integrity: sha512-7gBe4CMmbt5BBIaQhk/ZaTCdmBJEAr6IFpIls8YqG+qIWXfLPNeVf6tKA3tB+KjV6HtgYtBV2n949h5RYcFntw==}
     peerDependencies:
       zod: 4.6.5
     peerDependenciesMeta:
       zod:
         optional: true
 
-  '@rexezuge/d1@1.22.1':
-    resolution: {integrity: sha512-JUrcusnpk7CTD7whxSO+ghGfO1lk0D7ZJG7nS3IIUyfQuFX04w9xjyn5aHcyIhAn0bjMZilnNL45ZjBv1aPMdw==}
+  '@rexezuge/d1@2.0.0':
+    resolution: {integrity: sha512-urS6P0KfWfc3noDPhqUyNamgohX9HOEElaXl1eWllmTuP/8wkAVeBbqfCgRVRgTEZ3CI8uM4wNR+ymaK1PjQ8Q==}
 
-  '@rexezuge/errors@1.22.1':
-    resolution: {integrity: sha512-IxAkoVerf/zMNCfjE5lRWCvIKuYMFvuMB0SGhG2r8Ox/BOodKJ6NPyI0hAphHdevVUv8D9W9vQmK8WV+2AN91w==}
+  '@rexezuge/errors@2.0.0':
+    resolution: {integrity: sha512-JnprCrjzutqe1RqpABvZoyH4mmlcW4X02wbeL0BmGaMJ66irg+lZ7uVqkBJw4G6tUmBbsXWrF3vHYKMSxhG7Aw==}
 
-  '@rexezuge/http@1.22.1':
-    resolution: {integrity: sha512-mSygnmp69u+VUaJpLmSkEQ+494qSYnIctUs/Bk8u/+BciZ1whrFJXmeIK6MA4bdF1wiAfjjaUSQ1EJAVRilISA==}
+  '@rexezuge/http@2.0.0':
+    resolution: {integrity: sha512-t3k89mnkFdx8rD4ppRQz0rQcXVkOUp9/s/JVXE1aA7sFX3yFHBte0AYPYFlWhSDcIVUqS/OiOEGv+YWMMyqQxg==}
     peerDependencies:
       chanfana: ^3.4.0
       hono: ^4.13.13
@@ -1039,20 +1039,20 @@ packages:
       zod:
         optional: true
 
-  '@rexezuge/identity@1.22.1':
-    resolution: {integrity: sha512-fmO5H94hAzi4rMweJ2zxJ/c003NVMTp9xmDfmTW9zH/lfQ3NBTkjVwOGFVKBllxQhuMWR7qvdzKscld3QMbh+A==}
+  '@rexezuge/identity@2.0.0':
+    resolution: {integrity: sha512-KQUdMEckhvaffi6MmC4E6fechLp0+0MsMrlAfN4jZzK0CIGDP2MfxqJ6a3G95+kSDUFNaainVxbWYV3j637iqQ==}
 
-  '@rexezuge/runtime@1.22.1':
-    resolution: {integrity: sha512-qmU55lDpP9BL6KEvZpr5OkTpTwGbvOCOa3fAUoMZICHSVbRgGFDwrAVBhAZZh3jxiv/pw6Z0dJa5ejkGm/JF+A==}
+  '@rexezuge/runtime@2.0.0':
+    resolution: {integrity: sha512-CTmyFtuRzCwI3F8NNdxgNEHpn6bQzteIpD2keAxnDAaF8cLmMjVstg0FrVpJ1SY4JuI0snnBmiiD0XqsbvPphg==}
 
-  '@rexezuge/shared@1.22.1':
-    resolution: {integrity: sha512-BvtdJNb5/W+0hSWquLCsYX8z5CCELGvE+Kq7f88TXa+LFYcQTPs2nKSjOXSdU8fJ3485hHNAryGnBtt2mc00XQ==}
+  '@rexezuge/shared@2.0.0':
+    resolution: {integrity: sha512-gFk2rlSjOWQ4iawny5QzO6rmpGhrx7fZuLvC7ZD2OTP4zLlZ+ENarTlJirP2JTl1Uh8xk+dP/+UcsUiiFQIjDQ==}
 
-  '@rexezuge/testing@1.22.1':
-    resolution: {integrity: sha512-eJsf5tkVsugbkuUZB97X5q2dKlkm3JnRYwZ10Q82OnLk9PKgRpBvJvZIXpMk+bYlABxG6+i/zrP/+Ax1MvHlOg==}
+  '@rexezuge/testing@2.0.0':
+    resolution: {integrity: sha512-xV+PGIbYjWnvo1/yAoyCSxMD0DXZ0nmKGrGRM7HLisqQQbxkYpTMfSHkiqL1csnhflF4HkLNUx9Ofp3t7ygIGw==}
 
-  '@rexezuge/tooling@1.22.1':
-    resolution: {integrity: sha512-UfC8fXh/c9futROSvo4p0tt9gE933PqIhwlM4rm2iZrgFy5K+jh96rX8JDRMzXON75Xy4F09sOTfejdd1OUafQ==}
+  '@rexezuge/tooling@2.0.0':
+    resolution: {integrity: sha512-3XmlkUTnGhsgOqdBnP9EbapJB+fGwmA/Zn6TEvleZKzDiuqCiU/Bja6QB+tR6VwC1cJBdPLZcZbC8gb/6yUYcw==}
     peerDependencies:
       eslint: ^10.0.0
       eslint-config-prettier: ^10.1.8
@@ -1067,8 +1067,8 @@ packages:
       typescript-eslint: ^8.0.0
       vitest: ^4.0.0
 
-  '@rexezuge/web@1.22.1':
-    resolution: {integrity: sha512-AEXhZI6VsIpKLVlY8ZNBUhhkHkCCvpx4Q7dN2q1KnBTX03lx3u/unpAnzN3oko3UPR6ahpbbDVoir7zlFdalTQ==}
+  '@rexezuge/web@2.0.0':
+    resolution: {integrity: sha512-6Q0oEY5U0p7SJR9AscYMATRBS5FTL3Nmvls6lX89lDuoLjIv4dY2k8WeCWFKNiseuSJfQuNJIC5HM726BoFMGg==}
     peerDependencies:
       i18next: ^26.0.0 || ^27.0.0
       lucide-react: ^1.49.0
@@ -3174,10 +3174,10 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@rexezuge/cli@1.22.1(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)':
+  '@rexezuge/cli@2.0.0(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)':
     dependencies:
-      '@rexezuge/identity': 1.22.1
-      '@rexezuge/tooling': 1.22.1(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(jsonc-parser@3.3.1)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)
+      '@rexezuge/identity': 2.0.0
+      '@rexezuge/tooling': 2.0.0(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(jsonc-parser@3.3.1)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)
       jsonc-parser: 3.3.1
     transitivePeerDependencies:
       - chanfana
@@ -3195,54 +3195,54 @@ snapshots:
       - vitest
       - zod
 
-  '@rexezuge/contracts@1.22.1(zod@4.6.5)':
+  '@rexezuge/contracts@2.0.0(zod@4.6.5)':
     optionalDependencies:
       zod: 4.6.5
 
-  '@rexezuge/d1@1.22.1':
+  '@rexezuge/d1@2.0.0':
     dependencies:
-      '@rexezuge/errors': 1.22.1
-      '@rexezuge/shared': 1.22.1
+      '@rexezuge/errors': 2.0.0
+      '@rexezuge/shared': 2.0.0
 
-  '@rexezuge/errors@1.22.1': {}
+  '@rexezuge/errors@2.0.0': {}
 
-  '@rexezuge/http@1.22.1(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)':
+  '@rexezuge/http@2.0.0(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)':
     dependencies:
-      '@rexezuge/contracts': 1.22.1(zod@4.6.5)
-      '@rexezuge/errors': 1.22.1
-      '@rexezuge/shared': 1.22.1
+      '@rexezuge/contracts': 2.0.0(zod@4.6.5)
+      '@rexezuge/errors': 2.0.0
+      '@rexezuge/shared': 2.0.0
       jose: 6.2.17
     optionalDependencies:
       chanfana: 3.7.0
       hono: 4.13.16
       zod: 4.6.5
 
-  '@rexezuge/identity@1.22.1':
+  '@rexezuge/identity@2.0.0':
     dependencies:
-      '@rexezuge/d1': 1.22.1
-      '@rexezuge/errors': 1.22.1
-      '@rexezuge/shared': 1.22.1
+      '@rexezuge/d1': 2.0.0
+      '@rexezuge/errors': 2.0.0
+      '@rexezuge/shared': 2.0.0
 
-  '@rexezuge/runtime@1.22.1':
+  '@rexezuge/runtime@2.0.0':
     dependencies:
-      '@rexezuge/shared': 1.22.1
+      '@rexezuge/shared': 2.0.0
 
-  '@rexezuge/shared@1.22.1': {}
+  '@rexezuge/shared@2.0.0': {}
 
-  '@rexezuge/testing@1.22.1(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)':
+  '@rexezuge/testing@2.0.0(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)':
     dependencies:
-      '@rexezuge/http': 1.22.1(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
-      '@rexezuge/runtime': 1.22.1
-      '@rexezuge/shared': 1.22.1
+      '@rexezuge/http': 2.0.0(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
+      '@rexezuge/runtime': 2.0.0
+      '@rexezuge/shared': 2.0.0
     transitivePeerDependencies:
       - chanfana
       - hono
       - zod
 
-  '@rexezuge/tooling@1.22.1(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(jsonc-parser@3.3.1)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)':
+  '@rexezuge/tooling@2.0.0(chanfana@3.7.0)(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9))(eslint-plugin-regexp@3.3.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.12.0(jiti@2.7.0)))(eslint-plugin-unicorn@76.0.0(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(globals@17.14.0)(hono@4.13.16)(jsonc-parser@3.3.1)(prettier@3.9.9)(typescript-eslint@8.71.2(eslint@10.12.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11)(zod@4.6.5)':
     dependencies:
-      '@rexezuge/d1': 1.22.1
-      '@rexezuge/testing': 1.22.1(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
+      '@rexezuge/d1': 2.0.0
+      '@rexezuge/testing': 2.0.0(chanfana@3.7.0)(hono@4.13.16)(zod@4.6.5)
       eslint: 10.12.0(jiti@2.7.0)
       eslint-config-prettier: 10.1.8(eslint@10.12.0(jiti@2.7.0))
       eslint-plugin-prettier: 5.5.7(eslint-config-prettier@10.1.8(eslint@10.12.0(jiti@2.7.0)))(eslint@10.12.0(jiti@2.7.0))(prettier@3.9.9)
@@ -3260,11 +3260,11 @@ snapshots:
       - hono
       - zod
 
-  '@rexezuge/web@1.22.1(lucide-react@1.87.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.5)':
+  '@rexezuge/web@2.0.0(lucide-react@1.87.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.5)':
     dependencies:
-      '@rexezuge/contracts': 1.22.1(zod@4.6.5)
-      '@rexezuge/errors': 1.22.1
-      '@rexezuge/shared': 1.22.1
+      '@rexezuge/contracts': 2.0.0(zod@4.6.5)
+      '@rexezuge/errors': 2.0.0
+      '@rexezuge/shared': 2.0.0
     optionalDependencies:
       lucide-react: 1.87.0(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1

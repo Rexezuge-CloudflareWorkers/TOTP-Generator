@@ -1,4 +1,4 @@
-import { resetRateLimitForTests } from '@rexezuge/http';
+import { resetRateLimitForTests } from '@rexezuge/http/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '@totp-generator/api';
 import { RATE_LIMIT_MAX_REQUESTS, RATE_LIMIT_WINDOW_MS } from '@totp-generator/api/TotpWorker';

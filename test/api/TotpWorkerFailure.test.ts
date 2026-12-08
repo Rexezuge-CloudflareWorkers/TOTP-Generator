@@ -1,4 +1,5 @@
-import { INTERNAL_SERVER_MESSAGE, resetRateLimitForTests } from '@rexezuge/http';
+import { INTERNAL_SERVER_MESSAGE } from '@rexezuge/http';
+import { resetRateLimitForTests } from '@rexezuge/http/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '@totp-generator/api';
 
